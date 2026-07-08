@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamal Med</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <header class="topbar hidden" id="topbar">
+    <div class="brand">
+      <div class="logo">KM</div>
+      <div>
+        <h1>Kamal Med</h1>
+        <p id="roleText">Medical MCQ Platform</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="exportBtn">Export Data</button>
+      <label class="ghost import-label">Import Data<input type="file" id="importFile" accept="application/json" hidden></label>
+      <button class="danger-outline" id="resetBtn">Reset</button>
+      <button class="primary" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <template id="loginTpl">
+    <section class="login-shell">
+      <div class="login-card">
+        <div class="login-logo">KM</div>
+        <h2>Kamal Med</h2>
+        <p class="muted">Login to continue. Teacher account: <b>kamal / kamal</b></p>
+        <form id="loginForm" class="form">
+          <label>Username
+            <input id="username" type="text" placeholder="Enter username" required autocomplete="username" />
+          </label>
+          <label>Password
+            <input id="password" type="password" placeholder="Enter password" required autocomplete="current-password" />
+          </label>
+          <button class="primary wide" type="submit">Login</button>
+        </form>
+        <p class="hint">Any username except <b>kamal</b> becomes a student account and needs teacher approval.</p>
+      </div>
+    </section>
+  </template>
+
+  <template id="teacherTpl">
+    <section class="layout">
+      <aside class="sidebar">
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="topics">Topics & Questions</button>
+        <button class="tab" data-tab="students">Students Approval</button>
+        <button class="tab" data-tab="results">Results</button>
+      </aside>
+      <section class="content" id="teacherContent"></section>
+    </section>
+  </template>
+
+  <template id="studentTpl">
+    <section class="student-wrap" id="studentContent"></section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
